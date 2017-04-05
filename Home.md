@@ -23,8 +23,7 @@ Create or edit ~/.m2/settings.xml to contain a suitably modified version of:
              <properties>
                  <serverUrl>https://smfisher:8181</serverUrl>
                  <luceneUrl>https://smfisher:8181</luceneUrl>
-                 <serverCert>/home/fisher/pf/glassfish4/glassfish/domains/domain1/config/cert.pem</serverCert>
-                 <javax.net.ssl.trustStore>/home/fisher/pf/glassfish4/glassfish/domains/domain1/config/cacerts.jks</javax.net.ssl.trustStore>              
+               <javax.net.ssl.trustStore>/home/fisher/pf/glassfish4/glassfish/domains/domain1/config/cacerts.jks</javax.net.ssl.trustStore>              
              </properties>
           </profile>
        </profiles>
