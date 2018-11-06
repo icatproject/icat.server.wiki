@@ -33,3 +33,18 @@ Create or edit ~/.m2/settings.xml to contain a suitably modified version of:
 When you run maven it will attempt to deploy to glassfish. For this to work you must have asadmin in your path and have one domain configured to run on port 4848. It is deployed with --force=true so that it should overwrite anything currently deployed.
 
 Rather than running mvn install you may prefer to run mvn install -DskipTests and then run the tests from your IDE in which case you should ensure that serverUrl, luceneUrl and serverCert are set as system properties. When running from maven, the properties are taken from the ~/.m2/settings.xml as environment variables and passed into the tests as system properties. These settings are not all required for the icat.server - some are needed for the ids.server.
+
+# Making a release
+## First time
+To make a release, you will need an account on repo.icatproject.org. Ask the project lead (Stuart Pullinger) to create an account on this machine for you. Put the username and password in your ~/.m2/setttings.xml as described [here](http://maven.apache.org/guides/mini/guide-deployment-security-settings.html).
+
+# Snapshot release
++ Edit the documentation at src/site/xhtml to reflect any changes you have made. Include changes to release-notes.xhtml.
++ run `mvn clean install site deploy site:deploy` to create the snapshot release.
++ check the documentation at https://repo.icatproject.org/site/icat/server/<Your-Version>
+
+# Final release
++ `mvn release:prepare`
+  + Enter github username and password a few times
++ `mvn release:perform`
+  + Displays the next version number when it starts but ignore this.
