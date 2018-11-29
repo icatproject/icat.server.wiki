@@ -8,7 +8,8 @@ Install an authn.db authenticator with the following accounts:
 * piOne  / piOne
 * piTwo / piTwo
 * root / password
-* guest / guess  
+* guest / guess
+* CIC / password
 
 Install an icat.server (and if 4.9.0 or greater an icat.lucene)
 
