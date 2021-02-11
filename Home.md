@@ -37,7 +37,7 @@ Rather than running mvn install you may prefer to run mvn install -DskipTests an
 
 # Making a release
 ## First time
-To make a release, you will need an account on repo.icatproject.org. Ask the project lead (Stuart Pullinger) to create an account on this machine for you. Put the username and password in your ~/.m2/setttings.xml as described [here](http://maven.apache.org/guides/mini/guide-deployment-security-settings.html).
+To make a release, you will need an account on repo.icatproject.org. Ask the project lead (Stuart Pullinger) to create an account on this machine for you. Put the username and password in a file in the .m2 directory in your home directory (eg. `/home/stuart/.m2/setttings.xml`) as described [here](http://maven.apache.org/guides/mini/guide-deployment-security-settings.html).
 
 # Snapshot release
 + Edit the documentation at src/site/xhtml to reflect any changes you have made. Include changes to release-notes.xhtml.
