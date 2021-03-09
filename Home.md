@@ -40,7 +40,11 @@ Rather than running mvn install you may prefer to run mvn install -DskipTests an
 To make a release, you will need an account on repo.icatproject.org. Ask the project lead (Stuart Pullinger) to create an account on this machine for you. Put the username and password in a file in the .m2 directory in your home directory (eg. `/home/stuart/.m2/setttings.xml`) as described [here](http://maven.apache.org/guides/mini/guide-deployment-security-settings.html).
 
 # Snapshot release
++ Before (or concurrent with) making a release of ICAT Server, you will have to make a release of ICAT Client. If your changes to ICAT Server would result in changes to the wsdl file, you will have to build and locally deploy a new version of ICAT Client as it will be needed by the integration tests of ICAT Server.
 + Edit the documentation at src/site/xhtml to reflect any changes you have made. Include changes to release-notes.xhtml.
++ Change the version number in the pom.xml - at the top for the ICAT Server version and further down for the ICAT Client dependency version
+  + Also change the version in TestWS.java
+  + Also change the version in the README
 + run `mvn clean install site deploy site:deploy` to create the snapshot release.
 + check the documentation at https://repo.icatproject.org/site/icat/server/<Your-Version>
 
