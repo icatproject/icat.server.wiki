@@ -40,11 +40,7 @@ Rather than running mvn install you may prefer to run mvn install -DskipTests an
 To make a release, you will need an account on repo.icatproject.org. Ask the project lead (Stuart Pullinger) to create an account on this machine for you. Put the username and password in a file in the .m2 directory in your home directory (eg. `/home/stuart/.m2/setttings.xml`) as described [here](http://maven.apache.org/guides/mini/guide-deployment-security-settings.html).
 
 # Snapshot release
-+ Before (or concurrent with) making a release of ICAT Server, you will have to make a release of ICAT Client. If your changes to ICAT Server would result in changes to the wsdl file, you will have to build and locally deploy a new version of ICAT Client as it will be needed by the integration tests of ICAT Server.
 + Edit the documentation at src/site/xhtml to reflect any changes you have made. Include changes to release-notes.xhtml.
-+ Change the version number in the pom.xml - at the top for the ICAT Server version and further down for the ICAT Client dependency version
-  + Also change the version in TestWS.java
-  + Also change the version in the README
 + run `mvn clean install site deploy site:deploy` to create the snapshot release.
 + check the documentation at https://repo.icatproject.org/site/icat/server/<Your-Version>
 
@@ -235,3 +231,11 @@ to
 ## Run tests
 
 Everything should now be set up to be able to build the ICAT server and run the associated tests. `mvn install` will build, deploy and test the source code.
+
+## Developing new integration tests
+
+The integration tests in `icat.server` rely on a built version of `icat.client` to interact with itself. This can cause problems if you are trying to test a change which has affected the SOAP WSDL files, as the `icat.client` will not recognise any new changes. To combat this, you must build `icat.client` on your local machine pointing at your local ICAT, and then tell `icat.server` to use this local built version of `icat.client`. In order to do this, you will need to run the following command to place the `icat.client` jar in your local maven repository.
+
+`mvn install:install-file -Dfile="C:\path\to\icat.client\target\icat.client-4.10.2-SNAPSHOT.jar" -DgroupId=org.icatproject -DartifactId=icat.client -Dpackaging=jar -Dversion=4.10.2-SNAPSHOT`
+
+Then, you will need to edit your `pom.xml` file in `icat.server` to point to this new "snapshot" version of `icat.client` (in this case `4.10.2-SNAPSHOT`). This will then enable you to develop unit tests successfully, and when you release `icat.server` just make a corresponding `icat.client` release as well. The CI may fail temporarily though.
