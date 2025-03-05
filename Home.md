@@ -51,6 +51,8 @@ To make a release, you will need an account on repo.icatproject.org. Ask [Reilly
 
 # Final release
 After making and testing the snapshot release, the proper version can be [released](https://maven.apache.org/maven-release/maven-release-plugin/). Note that for both the following commands, a dry run can be performed by adding the `-DdryRun` flag. This will run the same steps as above (cleaning, installing etc.) in addition to tagging the version in Github. Arguments can be passed to the underlying commands by using `-Darguments=`.
++ [Optional] `mvn javadoc:javadoc`
+  + Will generate the javadocs for the repo. This is also done by `mvn release:perform`, but not `mvn release:prepare`. Therefore if there is an error with the javadocs, and it is not raised until the `perform` stage, you will end up needing to reset the commits/tag from `prepare` in order to fix the release process. By running this command first, you can ensure that the javadocs are correct before committing/tagging the release.
 + `mvn release:prepare`
   + Will require authentication to GitHub
   + Will clean existing files, so ensure the current user has sufficient permissions
@@ -58,6 +60,11 @@ After making and testing the snapshot release, the proper version can be [releas
   + The version at the top of the pom file should still have the suffix `-SNAPSHOT`
 + `mvn release:perform`
   + Displays the next version number when it starts but ignore this.
+
+## Troubleshooting
+
++ Ensure that the environment variable `JAVA_HOME` is set, e.g. `export JAVA_HOME=/usr/lib/jvm/java-11-openjdk`
++ If retrying after failing part-way through the release, you may need to undeploy the component with `asadmin undeploy` as Glassfish will not deploy a different version of the same component, and the version number will change as part of the release process.
 
 # Vagrant build and test instructions
 
